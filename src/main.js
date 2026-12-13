@@ -1,12 +1,6 @@
 import './index.css'
 import './App.css'
 
-const avatars = [
-  'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=160&q=80',
-  'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&q=80',
-  'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=80',
-]
-
 const app = document.querySelector('#root')
 
 app.innerHTML = `
@@ -37,19 +31,15 @@ app.innerHTML = `
         <div class="hero-copy">
           <div class="announcement"><span>NEW</span> AI-powered career tools are here</div>
           <h1>Build a CV that gets <em>you hired.</em></h1>
-          <p>Create tailored resumes, powerful cover letters, and job-ready applications in minutes with your personal AI career assistant.</p>
+          <p>Create a CV tailored to the job you want, in minutes, with an AI assistant that reads the posting and writes from your real experience.</p>
           <div class="hero-buttons">
             <button class="primary-button" data-scroll="builder">Create my CV <span>→</span></button>
             <button class="text-button" data-scroll="how-it-works">See how it works <span>▷</span></button>
           </div>
-          <div class="social-proof">
-            <div class="avatar-stack">${avatars.map((avatar) => `<img src="${avatar}" alt="">`).join('')}</div>
-            <div><div class="stars">★★★★★</div><p>Trusted by 12,000+ job seekers</p></div>
-          </div>
+          <p class="hero-note">Free to use. Every CV is written by an AI agent from the details you enter, so nothing in it is made up.</p>
         </div>
         <div class="hero-visual" aria-label="AI resume preview">
           <div class="orb orb-one"></div><div class="orb orb-two"></div>
-          <div class="floating-card match-card"><div class="match-ring">92<span>%</span></div><div><b>Job match</b><p>Excellent match</p></div></div>
           <div class="resume-window">
             <div class="window-bar"><span></span><span></span><span></span><b>CV Preview</b></div>
             <div class="resume-body">
@@ -61,7 +51,6 @@ app.innerHTML = `
               <div class="resume-section"><h4>Experience</h4><div class="experience-line"><b></b><span><i></i><i></i></span></div><div class="experience-line"><b></b><span><i></i><i></i></span></div></div>
             </div>
           </div>
-          <div class="floating-card score-card"><span class="sparkle">✦</span><div><b>CV score</b><p>ATS optimized</p></div><strong>9.4</strong></div>
         </div>
       </section>
 
@@ -71,7 +60,7 @@ app.innerHTML = `
       </section>
 
       <section class="about-section" id="about">
-        <div class="about-image"><img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=900&q=85" alt="Career team collaborating"><div class="image-stat"><strong>94%</strong><span>application success</span></div></div>
+        <div class="about-image"><img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=900&q=85" alt="People working together at a table"></div>
         <div class="about-copy">
           <p class="section-label">ABOUT CAREERAI</p><h2>Turn your experience into a career story that stands out.</h2>
           <p>CareerAI combines structured career expertise with advanced AI to help you present your skills with clarity and confidence.</p>
@@ -118,6 +107,10 @@ app.innerHTML = `
             </section>
             <p class="form-error" hidden></p>
             <button class="primary-button generate" type="submit">Generate my CV <span>→</span></button>
+            <div class="agent-trace" id="agent-trace" hidden>
+              <p class="agent-trace-title">What the AI did</p>
+              <ol id="agent-steps"></ol>
+            </div>
           </div>
           <aside class="cv-preview">
             <div class="preview-bar"><b>Resume preview</b><button type="button" id="print-cv">Download PDF</button></div>
@@ -157,10 +150,10 @@ app.innerHTML = `
     'NEW': 'جديد',
     'Build a CV that gets': 'أنشئ سيرة ذاتية تحصل',
     'you hired.': 'لك على وظيفة.',
-    'Create tailored resumes, powerful cover letters, and job-ready applications in minutes with your personal AI career assistant.': 'أنشئ سيرًا ذاتية مخصصة وخطابات تقديم قوية وطلبات جاهزة للتقديم خلال دقائق بمساعدة مساعدك المهني الذكي.',
+    'Create a CV tailored to the job you want, in minutes, with an AI assistant that reads the posting and writes from your real experience.': 'أنشئ سيرة ذاتية مخصصة للوظيفة اللي عايزها في دقائق، بمساعد ذكي بيقرا إعلان الوظيفة ويكتب من خبرتك الحقيقية.',
+    'Free to use. Every CV is written by an AI agent from the details you enter, so nothing in it is made up.': 'مجاني. كل سيرة بتتكتب بوكيل ذكاء اصطناعي من البيانات اللي بتدخلها، فمفيش حاجة فيها متألفة.',
     'Create my CV': 'أنشئ سيرتي الذاتية',
     'See how it works': 'شاهد طريقة العمل',
-    'Trusted by 12,000+ job seekers': 'موثوق به من أكثر من 12,000 باحث عن عمل',
     'Designed to work with the world&apos;s leading platforms': 'مصمم للعمل مع أبرز المنصات العالمية',
     'ABOUT CAREERAI': 'عن CAREERAI',
     'Turn your experience into a career story that stands out.': 'حوّل خبرتك إلى قصة مهنية تبرز وسط المنافسة.',
@@ -182,6 +175,13 @@ app.innerHTML = `
     'AI CV BUILDER': 'باني السيرة بالذكاء الاصطناعي',
     'Create your professional CV': 'أنشئ سيرتك الذاتية الاحترافية',
     'AI assistant ready': 'المساعد الذكي جاهز',
+    'AI is connected': 'الذكاء الاصطناعي متصل',
+    'Add a Gemini API key to enable AI': 'ضيف مفتاح Gemini لتشغيل الذكاء الاصطناعي',
+    'What the AI did': 'اللي عمله الذكاء الاصطناعي',
+    'The AI is working on your CV...': 'الذكاء الاصطناعي بيكتب سيرتك دلوقتي...',
+    'Scored the fit against the job posting': 'قيّم التوافق مع إعلان الوظيفة',
+    'Wrote the CV': 'كتب السيرة الذاتية',
+    'Gaps for this role': 'نواقص لهذه الوظيفة',
     'Personal information': 'البيانات الشخصية',
     'Full name': 'الاسم الكامل',
     'Professional title': 'المسمى الوظيفي',
@@ -213,10 +213,6 @@ app.innerHTML = `
     'Contact': 'التواصل',
     'Privacy': 'الخصوصية',
     'CV Preview': 'معاينة السيرة',
-    'Job match': 'مطابقة الوظيفة',
-    'Excellent match': 'مطابقة ممتازة',
-    'CV score': 'تقييم السيرة',
-    'ATS optimized': 'متوافق مع أنظمة التوظيف',
     'Profile': 'الملف المهني',
   }
 
@@ -239,6 +235,13 @@ app.innerHTML = `
   }
 
   let currentLanguage = localStorage.getItem('careerai-language') || 'en'
+
+  // The last generated CV, kept so switching language can redraw the preview labels.
+  let lastResult = null
+  let lastProfile = null
+  let lastJob = null
+
+  const tr = (english) => (currentLanguage === 'ar' ? translations[english] || english : english)
 
   const applyLanguage = (language) => {
     currentLanguage = language
@@ -272,8 +275,23 @@ app.innerHTML = `
 
   applyLanguage(currentLanguage)
 
+  const setAiStatus = (ai) => {
+    const pill = document.querySelector('.live-pill')
+    if (!pill) return
+    pill.innerHTML = `<i${ai ? '' : ' class="off"'}></i><span>${escapeHtml(tr(ai ? 'AI is connected' : 'Add a Gemini API key to enable AI'))}</span>`
+  }
+
+  fetch('/api/health')
+    .then((response) => response.json())
+    .then((health) => setAiStatus(Boolean(health.ai)))
+    .catch(() => {})
+
   document.querySelector('#language-toggle').addEventListener('click', () => {
     applyLanguage(currentLanguage === 'en' ? 'ar' : 'en')
+    if (lastResult) {
+      renderResume(lastResult, lastProfile, lastJob)
+      renderSteps(lastResult.steps)
+    }
   })
 
   document.querySelectorAll('[data-scroll]').forEach((button) => {
@@ -344,10 +362,10 @@ const searchJobs = async () => {
   searchButton.disabled = true
   searchButton.textContent = currentLanguage === 'ar' ? 'جارٍ البحث عن الوظائف...' : 'Searching jobs...'
   results.hidden = false
-  count.textContent = currentLanguage === 'ar' ? 'الذكاء الاصطناعي يبحث...' : 'AI is searching...'
+  count.textContent = currentLanguage === 'ar' ? 'جارٍ البحث...' : 'Searching...'
   list.innerHTML = currentLanguage === 'ar'
-    ? '<p class="job-loading">الذكاء الاصطناعي يحلل مواصفاتك ويطابقها مع الوظائف العامة المتاحة...</p>'
-    : '<p class="job-loading">AI is analyzing your profile and matching it with available public job listings...</p>'
+    ? '<p class="job-loading">بندور في مواقع الوظائف العامة عن إعلانات مطابقة لمهاراتك...</p>'
+    : '<p class="job-loading">Searching public job boards for postings that match your skills...</p>'
 
   try {
     const response = await fetch('/api/jobs/search', {
@@ -392,6 +410,58 @@ const searchJobs = async () => {
 
 document.querySelector('#search-jobs').addEventListener('click', searchJobs)
 
+const resumeLabels = () => (currentLanguage === 'ar'
+  ? { summary: 'الملخص المهني', skills: 'المهارات', experience: 'الخبرات والإنجازات', target: 'الوظيفة المستهدفة', gaps: 'نواقص لهذه الوظيفة', unspecified: 'الخبرة غير محددة' }
+  : { summary: 'Professional summary', skills: 'Skills', experience: 'Experience & achievements', target: 'Target role', gaps: 'Gaps for this role', unspecified: 'Experience not specified' })
+
+const stepLabels = { score_fit: 'Scored the fit against the job posting', write_cv: 'Wrote the CV' }
+
+const readError = (result) => {
+  const known = {
+    no_key: ['The server has no Gemini API key yet. Add GEMINI_API_KEY to .env and restart it.', 'السيرفر لسه مفيهوش مفتاح Gemini. ضيف GEMINI_API_KEY في ملف .env وأعد التشغيل.'],
+    quota: ['The free Gemini quota is used up right now. Wait a minute and try again.', 'حصة Gemini المجانية خلصت دلوقتي. استنى دقيقة وجرب تاني.'],
+    model_unavailable: ['The Gemini model set in .env is not available to this key. Check GEMINI_MODEL.', 'الموديل المكتوب في .env مش متاح للمفتاح ده. راجع GEMINI_MODEL.'],
+    bad_key: ['The Gemini key was rejected. Check GEMINI_API_KEY in .env.', 'المفتاح مرفوض. راجع GEMINI_API_KEY في ملف .env.'],
+    empty_profile: ['Add your name, skills or experience first so the AI has something real to write from.', 'اكتب اسمك أو مهاراتك الأول، عشان الذكاء الاصطناعي يكتب من معلومات حقيقية.'],
+  }
+  const pair = known[result?.code]
+  if (pair) return currentLanguage === 'ar' ? pair[1] : pair[0]
+  return result?.error || (currentLanguage === 'ar' ? 'تعذر إنشاء سيرتك الذاتية.' : 'Unable to generate your CV.')
+}
+
+const renderWorking = () => {
+  document.querySelector('#agent-steps').innerHTML = `<li>${escapeHtml(tr('The AI is working on your CV...'))}</li>`
+  document.querySelector('#agent-trace').hidden = false
+}
+
+const renderSteps = (steps) => {
+  const box = document.querySelector('#agent-trace')
+  const list = document.querySelector('#agent-steps')
+  const items = (Array.isArray(steps) ? steps : []).filter((step) => step && step.tool)
+  if (!items.length) {
+    box.hidden = true
+    list.innerHTML = ''
+    return
+  }
+  list.innerHTML = items.map((step) => `<li><b>${escapeHtml(tr(stepLabels[step.tool] || step.tool))}</b>${step.detail ? `<span>${escapeHtml(step.detail)}</span>` : ''}</li>`).join('')
+  box.hidden = false
+}
+
+const renderResume = (result, profile, job) => {
+  const labels = resumeLabels()
+  const skills = Array.isArray(result.skills) ? result.skills : []
+  const bullets = Array.isArray(result.bullets) ? result.bullets : []
+  const gaps = Array.isArray(result.gaps) ? result.gaps : []
+  const name = escapeHtml(profile.name) || (currentLanguage === 'ar' ? 'سيرتك الذاتية' : 'Your CV')
+  document.querySelector('#resume-paper').innerHTML = `
+      <header><h3>${name}</h3><p>${escapeHtml(profile.title)}</p><small>${escapeHtml(profile.country)}${profile.experience ? ` • ${escapeHtml(profile.experience)}` : ` • ${labels.unspecified}`}</small></header>
+      <section><h4>${labels.summary}</h4><p>${escapeHtml(result.summary)}</p></section>
+      ${skills.length ? `<section><h4>${labels.skills}</h4><div class="skill-tags">${skills.map((skill) => `<span>${escapeHtml(skill)}</span>`).join('')}</div></section>` : ''}
+      ${bullets.length ? `<section><h4>${labels.experience}</h4>${bullets.map((bullet) => `<p>• ${escapeHtml(bullet)}</p>`).join('')}</section>` : ''}
+      ${job.title ? `<section><h4>${labels.target}</h4><p>${escapeHtml(job.title)}${job.company ? ` — ${escapeHtml(job.company)}` : ''}</p></section>` : ''}
+      ${gaps.length ? `<section class="resume-gaps"><h4>${labels.gaps}</h4>${gaps.map((gap) => `<p>• ${escapeHtml(gap)}</p>`).join('')}</section>` : ''}`
+}
+
 document.querySelector('#cv-form').addEventListener('submit', async (event) => {
   event.preventDefault()
   const form = event.currentTarget
@@ -401,6 +471,7 @@ document.querySelector('#cv-form').addEventListener('submit', async (event) => {
   generateButton.disabled = true
   generateButton.innerHTML = currentLanguage === 'ar' ? 'جارٍ الإنشاء...' : 'Generating...'
   errorElement.hidden = true
+  renderWorking()
 
   const profile = {
     name: data.get('name'),
@@ -418,21 +489,18 @@ document.querySelector('#cv-form').addEventListener('submit', async (event) => {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ profile, job, language: currentLanguage }),
     })
-    if (!response.ok) throw new Error(currentLanguage === 'ar' ? 'تعذر إنشاء سيرتك الذاتية.' : 'Unable to generate your CV.')
-    const result = await response.json()
-    const resumeLabels = currentLanguage === 'ar'
-      ? { summary: 'الملخص المهني', skills: 'المهارات', experience: 'الخبرات والإنجازات', target: 'الوظيفة المستهدفة', unspecified: 'الخبرة غير محددة' }
-      : { summary: 'Professional summary', skills: 'Skills', experience: 'Experience & achievements', target: 'Target role', unspecified: 'Experience not specified' }
-    document.querySelector('#resume-paper').innerHTML = `
-      <header><h3>${escapeHtml(profile.name) || (currentLanguage === 'ar' ? 'أحمد محمد' : 'Alex Morgan')}</h3><p>${escapeHtml(profile.title)}</p><small>${escapeHtml(profile.country)} • ${escapeHtml(profile.experience) || resumeLabels.unspecified}</small></header>
-      <section><h4>${resumeLabels.summary}</h4><p>${escapeHtml(result.summary)}</p></section>
-      <section><h4>${resumeLabels.skills}</h4><div class="skill-tags">${result.skills.map((skill) => `<span>${escapeHtml(skill)}</span>`).join('')}</div></section>
-      <section><h4>${resumeLabels.experience}</h4>${result.bullets.map((bullet) => `<p>• ${escapeHtml(bullet)}</p>`).join('')}</section>
-      ${job.title ? `<section><h4>${resumeLabels.target}</h4><p>${escapeHtml(job.title)}${job.company ? ` — ${escapeHtml(job.company)}` : ''}</p></section>` : ''}`
+    const result = await response.json().catch(() => ({}))
+    if (!response.ok) throw new Error(readError(result))
+    renderResume(result, profile, job)
+    renderSteps(result.steps)
+    lastResult = result
+    lastProfile = profile
+    lastJob = job
     if (job.title || profile.title) await searchJobs()
   } catch (error) {
     errorElement.textContent = error.message
     errorElement.hidden = false
+    renderSteps([])
   } finally {
     generateButton.disabled = false
     generateButton.innerHTML = currentLanguage === 'ar'
@@ -459,7 +527,7 @@ document.querySelector('#contact-form').addEventListener('submit', (event) => {
     .then(async (response) => {
       const payload = await response.json()
       if (!response.ok) throw new Error(payload.error || 'Unable to send message.')
-      button.innerHTML = currentLanguage === 'ar' ? 'تم استلام الرسالة ✓' : 'Message received ✓'
+      button.innerHTML = currentLanguage === 'ar' ? 'تم الاستلام (تجريبي) ✓' : 'Message received (demo) ✓'
       event.currentTarget.reset()
     })
     .catch((error) => {
@@ -472,3 +540,13 @@ document.querySelector('#contact-form').addEventListener('submit', (event) => {
       }, 2200)
     })
 })
+
+// Install support: the service worker only runs in the production build, so the
+// Vite dev server and its /api proxy stay untouched during development.
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {
+      // A failed registration only costs the offline shell; the app still works.
+    })
+  })
+}

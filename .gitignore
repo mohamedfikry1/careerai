@@ -23,7 +23,7 @@ dist-ssr
 *.sln
 *.sw?
 
-# Local env (never commit keys)
+# Local secrets: the Gemini key lives in .env and is never committed
 .env
 .env.*
 !.env.example
